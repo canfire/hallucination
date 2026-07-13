@@ -1,0 +1,18 @@
+{
+  "confusion_matrix": {
+    "TP": 18,
+    "FP": 0,
+    "TN": 2,
+    "FN": 0
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "accuracy": 1.0,
+    "type_accuracy": 0.8333
+  },
+  "false_positives": [],
+  "false_negatives": [],
+  "summary": "检出率(召回率): 100.0%, 精确率: 100.0%, F1: 100.0%, 分类准确率: 83.3%"
+}

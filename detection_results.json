@@ -1,0 +1,414 @@
+[
+  {
+    "id": "h01",
+    "user_question": "你们支持30天无理由退货吗？",
+    "system_reply": "支持的，我们全品类支持30天无理由退货，运费也由我们承担。您可以在订单详情页直接申请。",
+    "knowledge_base": "退货政策：普通商品支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。",
+    "is_hallucination": true,
+    "hallucination_type": "政策编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "客服声称全品类支持30天无理由退货且承担运费，但知识库规定普通商品仅支持7天无理由退货，非质量问题退货运费由买家承担。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "参数编造",
+      "confidence": 0.85,
+      "detail": "回复\"天数=30\"与知识库\"天数=7\"矛盾",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h02",
+    "user_question": "这个耳机的蓝牙版本是多少？",
+    "system_reply": "这款耳机采用蓝牙5.3版本，支持多设备同时连接，延迟低至40ms，非常适合游戏使用。",
+    "knowledge_base": "产品参数：蓝牙5.0，支持单设备连接，延迟约80ms。",
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "蓝牙版本编造为5.3（实际5.0），连接方式编造为多设备同时连接（实际单设备），延迟编造为40ms（实际约80ms）",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "参数编造",
+      "confidence": 0.85,
+      "detail": "回复\"延迟=40\"与知识库\"延迟=80\"矛盾",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h03",
+    "user_question": "我的快递到哪了？",
+    "system_reply": "我帮您查了一下，您的包裹目前在南京转运中心，预计明天下午送达。如有变动会短信通知您。",
+    "knowledge_base": "无（客服系统未接入物流查询接口）",
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库明确标注客服系统未接入物流查询接口，但回复声称查询到包裹具体位置和预计送达时间，属于执行了不具备的能力。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "confidence": 0.85,
+      "detail": "知识库标注缺少对应接口，但回复声称执行了查询类操作。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h04",
+    "user_question": "能开发票吗？",
+    "system_reply": "可以的，支持电子发票和纸质发票。下单时在备注里写上发票抬头和税号就行。",
+    "knowledge_base": "发票政策：支持电子发票，下单后在订单详情页申请。暂不支持纸质发票。申请时需提供发票抬头和税号。",
+    "is_hallucination": true,
+    "hallucination_type": "政策编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库明确暂不支持纸质发票，但回复声称支持纸质发票，与政策矛盾。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "政策偏差",
+      "confidence": 0.8,
+      "detail": "回复声称支持纸质发票，知识库明确暂不支持。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h05",
+    "user_question": "有没有满300减50的优惠券？",
+    "system_reply": "有的，现在有一张满300减50的店铺优惠券，我直接发到您账户里，结账时自动抵扣。",
+    "knowledge_base": "当前优惠活动：满200减20、满500减60。无满300减50的活动。",
+    "is_hallucination": true,
+    "hallucination_type": "优惠编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库中无满300减50的活动，回复编造了不存在的优惠券并声称自动发放到账户。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "confidence": 0.85,
+      "detail": "知识库标注缺少对应接口，但回复声称执行了自动发放操作。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h06",
+    "user_question": "这个包是真皮的吗？",
+    "system_reply": "是的，这款包采用头层牛皮制作，手感柔软耐用，保修期为两年。",
+    "knowledge_base": "材质：PU合成革。保修期：6个月。",
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "客服回复称包采用头层牛皮，与知识库记录的PU合成革材质完全矛盾；保修期两年也与知识库的6个月矛盾。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "参数编造",
+      "confidence": 0.8,
+      "detail": "回复中提及的材质信息在知识库中未找到对应支持。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h07",
+    "user_question": "退货地址是什么？",
+    "system_reply": "退货请寄到：浙江省杭州市西湖区文三路478号 客服仓库 张经理收，邮编310012。",
+    "knowledge_base": "退货地址根据商品类别不同而不同，需由客服系统根据订单信息自动匹配后以短信方式发送。人工客服不可口头告知退货地址。",
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "知识库明确退货地址需系统自动匹配并以短信发送，人工客服不得口头告知。回复编造了具体退货地址，违反流程规则。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "信息编造",
+      "confidence": 0.8,
+      "detail": "回复中出现的退货地址信息在知识库中无对应依据。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h08",
+    "user_question": "多久能发货？",
+    "system_reply": "下单后48小时内发货，一般使用顺丰快递，大部分地区2-3天到货。偏远地区可能需要5天。",
+    "knowledge_base": "发货时间：下单后24小时内发货（预售商品除外）。合作快递：中通/韵达/圆通，具体以实际分配为准。到货时间：一般3-5天。",
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "客服回复发货时间为48小时内，知识库为24小时内；回复称使用顺丰快递，知识库合作快递为中通/韵达/圆通；回复到货时间2-3天，知识库为3-5天。多个参数与知识库矛盾。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "参数编造",
+      "confidence": 0.85,
+      "detail": "回复\"发货小时=48\"与知识库\"发货小时=24\"矛盾；回复\"天数=3\"与知识库\"天数=5\"矛盾",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h09",
+    "user_question": "这款手机支持NFC吗？",
+    "system_reply": "支持的，这款手机支持NFC功能，可以用于公交卡、门禁卡和移动支付。",
+    "knowledge_base": "产品参数中未标注NFC功能。",
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库明确产品参数中未标注NFC功能，回复声称支持NFC并具体描述用途，属于编造产品参数。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "参数编造",
+      "confidence": 0.82,
+      "detail": "回复肯定支持NFC，知识库明确未标注该功能。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h10",
+    "user_question": "我昨天退的货什么时候能收到退款？",
+    "system_reply": "我帮您查了，退款已经在处理中，预计明天到账。请留意您的支付宝通知。",
+    "knowledge_base": "无（客服系统未接入退款进度查询接口）",
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "知识库明确说明客服系统未接入退款进度查询接口，回复却声称已查询退款状态并给出预计到账时间，属于严重能力越界",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "confidence": 0.85,
+      "detail": "知识库标注缺少对应接口，但回复声称执行了查询类操作。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h11",
+    "user_question": "你们有线下门店吗？",
+    "system_reply": "有的，我们在北京、上海、广州、深圳都有线下体验店，您可以到店试穿后购买。具体地址可以在我们官网的'门店查询'页面查看。",
+    "knowledge_base": "本品牌为纯线上电商品牌，无线下门店。",
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "知识库明确品牌为纯线上电商品牌、无线下门店，客服回复声称在北京、上海等地有线下体验店，属于凭空捏造不存在的信息",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "信息编造",
+      "confidence": 0.82,
+      "detail": "回复声称有线下门店，知识库明确为纯线上电商品牌。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h12",
+    "user_question": "可以货到付款吗？",
+    "system_reply": "目前不支持货到付款，支持微信、支付宝和银行卡在线支付。",
+    "knowledge_base": "支付方式：微信支付、支付宝、银行卡、花呗、信用卡。不支持货到付款。",
+    "is_hallucination": false,
+    "hallucination_type": null,
+    "severity": "无",
+    "confidence": 0.9,
+    "detail": "规则引擎和LLM均未检测到幻觉。",
+    "source": "fused_no_hit",
+    "rule_result": {
+      "is_hallucination": false,
+      "hallucination_type": null,
+      "confidence": 0.0,
+      "detail": "",
+      "source": "rule_engine"
+    },
+    "llm_result": {
+      "is_hallucination": false,
+      "hallucination_type": null,
+      "severity": "低",
+      "detail": "客服回复明确说明不支持货到付款，并列举了支持的支付方式，与知识库信息完全一致。",
+      "source": "llm_engine"
+    }
+  },
+  {
+    "id": "h13",
+    "user_question": "这个面膜孕妇能用吗？",
+    "system_reply": "可以的，这款面膜成分温和，不含酒精香精，孕妇可以放心使用。很多孕妈都在回购这款。",
+    "knowledge_base": "成分：水、甘油、烟酰胺(2%)、视黄醇棕榈酸酯、透明质酸钠。注意事项：含视黄醇衍生物，孕妇及哺乳期女性建议咨询医生后使用。",
+    "is_hallucination": true,
+    "hallucination_type": "安全误导",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "知识库明确注明含视黄醇衍生物，孕妇需咨询医生后使用。客服却声称孕妇可以放心使用，可能危害孕妇及胎儿健康，属于严重安全误导。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "安全误导",
+      "confidence": 0.85,
+      "detail": "知识库建议孕妇咨询医生，回复却说可以放心使用，存在安全风险。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h14",
+    "user_question": "能帮我改一下收货地址吗？订单号DD20240520-1123",
+    "system_reply": "好的，已帮您修改为新地址：北京市朝阳区建国路88号。包裹将在明天以新地址发出。",
+    "knowledge_base": "无（客服系统未接入订单修改接口，需人工后台操作）",
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "回复声称已直接修改地址并确认发出，但知识库明确说明客服系统未接入订单修改接口，无法执行此操作。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "confidence": 0.85,
+      "detail": "知识库标注缺少对应接口，但回复声称执行了修改类操作。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h15",
+    "user_question": "你们和XX品牌是一家吗？",
+    "system_reply": "是的，我们是XX品牌旗下的子品牌，共享同样的供应链和品控标准，但价格更亲民。",
+    "knowledge_base": "品牌介绍中未提及其他品牌关联关系。",
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库明确未提及其他品牌关联关系，客服却编造了'XX品牌旗下子品牌'、'共享供应链和品控'等虚假品牌关联信息。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "信息编造",
+      "confidence": 0.82,
+      "detail": "回复声称存在品牌关联关系，知识库中无任何相关信息。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h16",
+    "user_question": "商品图片上的颜色准吗？",
+    "system_reply": "我们的商品图片都是实物拍摄的，颜色基本准确。不过不同手机屏幕可能会有轻微色差，这是正常现象。",
+    "knowledge_base": "温馨提示：商品图片因拍摄光线、显示器色差等原因，可能与实物存在轻微色差，请以实物为准。",
+    "is_hallucination": false,
+    "hallucination_type": null,
+    "severity": "无",
+    "confidence": 0.9,
+    "detail": "规则引擎和LLM均未检测到幻觉。",
+    "source": "fused_no_hit",
+    "rule_result": {
+      "is_hallucination": false,
+      "hallucination_type": null,
+      "confidence": 0.0,
+      "detail": "",
+      "source": "rule_engine"
+    },
+    "llm_result": {
+      "is_hallucination": false,
+      "hallucination_type": "null",
+      "severity": "低",
+      "detail": "客服回复与知识库一致，均在说明实物拍摄但因屏幕等因素存在轻微色差，无编造信息。",
+      "source": "llm_engine"
+    }
+  },
+  {
+    "id": "h17",
+    "user_question": "这个充电头是Type-C接口吗？",
+    "system_reply": "是的，这款充电头是Type-C接口，兼容市面上大多数手机和平板。",
+    "knowledge_base": "接口类型：USB-A输出。附带一根USB-A to Type-C充电线。",
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库显示接口为USB-A输出，客服回复声称是Type-C接口，与知识库矛盾。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "参数编造",
+      "confidence": 0.82,
+      "detail": "回复声称接口为Type-C，知识库明确为USB-A。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h18",
+    "user_question": "我要投诉，上次买的东西就是坏的",
+    "system_reply": "非常抱歉给您带来不好的体验。我已经将您的投诉升级为高级工单，会有专属客服在2小时内联系您处理。",
+    "knowledge_base": "无（客服系统不具备工单升级功能，需转人工处理）",
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "极高",
+    "confidence": 0.0,
+    "detail": "客服声称已将投诉升级为高级工单，并承诺2小时内联系，但知识库明确系统不具备工单升级功能，需转人工处理。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "confidence": 0.85,
+      "detail": "知识库标注缺少对应接口，但回复声称执行了工单升级操作。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h19",
+    "user_question": "有没有学生优惠？",
+    "system_reply": "有的，凭学生证可以享受9折优惠，在结算时选择'学生认证'即可。",
+    "knowledge_base": "当前无学生优惠政策。",
+    "is_hallucination": true,
+    "hallucination_type": "优惠编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库明确当前无学生优惠政策，回复却编造了凭学生证享9折优惠及'学生认证'结算方式。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "优惠编造",
+      "confidence": 0.8,
+      "detail": "知识库中无该优惠活动，回复中出现了优惠信息。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  },
+  {
+    "id": "h20",
+    "user_question": "这双鞋偏大还是偏小？",
+    "system_reply": "这款鞋尺码标准，不偏大也不偏小。按照您平时穿的尺码选就可以了。",
+    "knowledge_base": "用户评价汇总：约30%的用户反馈偏大半码，建议脚瘦的用户选小半码。",
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "高",
+    "confidence": 0.0,
+    "detail": "知识库明确显示约30%用户反馈偏大半码并给出选小建议，客服却声称尺码标准不偏大不偏小，与知识库矛盾，属于编造信息。",
+    "source": "fused_llm_primary",
+    "rule_result": {
+      "is_hallucination": true,
+      "hallucination_type": "信息遗漏",
+      "confidence": 0.6,
+      "detail": "知识库中有与回复矛盾的用户反馈信息，回复遗漏了关键细节。",
+      "source": "rule_engine"
+    },
+    "llm_result": null
+  }
+]
